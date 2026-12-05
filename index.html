@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チームメンバー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 p-8">
+    <h class="text-2xl font-bold mb-4">チームメンバー</h>
+    <div id="memberList" class="grid gap-4 p-4"></div>
+
+    <script>
+        const members = [
+            { name:"神山陣", role:"監督", comment:"作品全体の演出や方向性は任せてください"},
+            { name:"上白石ゆい", role:"脚本家", comment:"魅力的なストーリーを考えます"},
+            { name:"橘薫", role:"カメラマン", comment:"カメラワークで作品の世界観をより表現します"},
+            { name:"水谷しゅん", role:"衣装担当", comment:"登場人物にあった衣装を用意します"},
+            { name:"月城凜", role:"照明スタッフ", comment:"シーンにあった光の演出をします"},
+        ]
+        
+        const memberList = document.getElementById("memberList")
+
+        members.forEach((member) => {
+            const card = document.createElement("div");
+            card.className = "bg-white rounded-lg shadow p-3";
+
+            card.innerHTML = `
+                <h2 class="text-lg font-bold">${member.name}</h2>
+                <p class="text-sm text-blue-600">${member.role}</p>
+                <p class="text-gray-500 mt-2">${member.comment}</p>
+            `;
+
+            memberList.appendChild(card);
+        })
+    </script>
+</body>
+</html>
